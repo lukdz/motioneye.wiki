@@ -4,7 +4,7 @@
 * All commands require *root*; use `sudo` before each command or become root using `su`.
 
 ### Instructions
-1. You'll need to add the following repo to your apt sources, replacing [name] with `wheezy` (Debian 7) or `jessie` (Debian 8). This is required for `ffmpeg`:
+1. **Skip this step for Debian 9 or newer**. For older Debian versions, you'll need to add the following repo to your apt sources, replacing [name] with `wheezy` (Debian 7) or `jessie` (Debian 8). This is required for `ffmpeg`:
 
         echo "deb http://www.deb-multimedia.org [name] main non-free" >> /etc/apt/sources.list
         apt-get update
@@ -15,7 +15,7 @@
 
         apt-get install motion ffmpeg v4l-utils
 
-    **note**: Precompiled binaries of motion can be found [here](https://github.com/Motion-Project/motion/releases/).
+    **note**: Precompiled binaries of motion can be found [here](https://github.com/Motion-Project/motion/releases/), if you're not happy with what you find in the official Debian repos.
 
 3. Install the dependencies from the repositories:
 
@@ -45,7 +45,7 @@
             update-rc.d -f motioneye defaults
             /etc/init.d/motioneye start
  
-    * Debian 8, systemd-based:
+    * Debian 8 and newer, systemd-based:
 
             cp /usr/local/share/motioneye/extra/motioneye.systemd-unit-local /etc/systemd/system/motioneye.service
             systemctl daemon-reload
