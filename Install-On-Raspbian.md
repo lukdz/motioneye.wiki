@@ -3,6 +3,7 @@
 * These instructions apply only to an up-to-date Raspbian Stretch.
 * All commands require *root*; use `sudo` before each command or become root using `sudo -i`.
 * If you want to use the CSI camera module for the Raspberry PI, make sure you have enabled it in `raspi-config`.
+* If you want to use the MMAL interface of the CSI camera module, you'll need to make sure `vcgencmd` is in your path, by running `ln -s /opt/vc/bin/vcgencmd /usr/bin/vcgencmd`.
 
 ### Instructions
 
