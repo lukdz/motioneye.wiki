@@ -34,22 +34,22 @@ Second option to get the motionEye Docker image is to built it on your own. The 
 
 1. Clone your fork or official `motioneye` project
 
-    git clone -b dev https://github.com/ccrisan/motioneye.git
+        git clone -b dev https://github.com/ccrisan/motioneye.git
 
 2. Build your motionEye Docker image from the `Dockerfile`. 
 
-    # enter project folder
-    cd motioneye
-        
-    # If you would like build docker image from official project
-    docker build --build-arg VCS_REF=$(git rev-parse HEAD) --build-arg BUILD_DATE=$(date +"%Y-%m-%dT%H:%M:%SZ") -t ccrisan/motioneye:dev-amd64 -f extra/Dockerfile .
+        # enter project folder
+        cd motioneye
+            
+        # If you would like build docker image from official project
+        docker build --build-arg VCS_REF=$(git rev-parse HEAD) --build-arg BUILD_DATE=$(date +"%Y-%m-%dT%H:%M:%SZ") -t ccrisan/motioneye:dev-amd64 -f extra/Dockerfile .
 
 If you want to build the image for Raspberry Pi use the following commands:
 
-    cd motioneye
-    # Run this command only if you want to build the image for Raspberry Pi on a x86 architecture.
-    docker run --rm --privileged multiarch/qemu-user-static:register --reset
-    docker build --build-arg VCS_REF=$(git rev-parse HEAD) --build-arg BUILD_DATE=$(date +"%Y-%m-%dT%H:%M:%SZ") -t ccrisan/motioneye:dev-armhf -f extra/Dockerfile.armv7-armhf .
+        cd motioneye
+        # Run this command only if you want to build the image for Raspberry Pi on a x86 architecture.
+        docker run --rm --privileged multiarch/qemu-user-static:register --reset
+        docker build --build-arg VCS_REF=$(git rev-parse HEAD) --build-arg BUILD_DATE=$(date +"%Y-%m-%dT%H:%M:%SZ") -t ccrisan/motioneye:dev-armhf -f extra/Dockerfile.armv7-armhf .
 
 The additional command for building the image on x86 architectures is necessary to register a qemu emulation for the Raspberry Pi platform in your kernel. Do not use the command if your building host is already running on Raspberry Pi. Architecture emulation in software is very slow!
 
