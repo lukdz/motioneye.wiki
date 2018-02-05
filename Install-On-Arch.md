@@ -3,12 +3,13 @@
 * Read the general [[Installation|Installation]] page first.
 * These instructions apply to Arch Linux. They may work for other Arch-based distributions but the procedure hasn't been tested.
 * All commands require *root*; use `sudo` before each command or become root using `sudo -i`.
+* On a Raspberry Pi, you might need to add `/opt/vc/bin` to your `PATH`, in e.g. `/etc/environment`.
 
 ### Instructions
 
 1. Install `motion`, `ffmpeg` and `v4l-utils`:
 
-        pacman -S motion ffmpeg v4l-utils
+        pacman -S motion ffmpeg v4l-utils lsb-release
 
 2. Install the dependencies from the repositories:
 
@@ -34,7 +35,7 @@
         systemctl enable motioneye
         systemctl start motioneye
 
-8. To upgrade to the newest version of motionEye, just issue:
+7. To upgrade to the newest version of motionEye, just issue:
 
         pip2 install motioneye --upgrade
         systemctl restart motioneye
