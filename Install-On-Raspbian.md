@@ -18,8 +18,8 @@
 
 3. Install `motion`:
 
-        wget https://github.com/Motion-Project/motion/releases/download/release-4.1/pi_stretch_motion_4.1-1_armhf.deb
-        dpkg -i pi_stretch_motion_4.1-1_armhf.deb
+        wget https://github.com/Motion-Project/motion/releases/download/release-4.1.1/pi_stretch_motion_4.1.1-1_armhf.deb
+        dpkg -i pi_stretch_motion_4.1.1-1_armhf.deb
 
     **note**: Raspbian Stretch comes with `motion` version 4.0; it is however recommended that you install version 4.1
 
