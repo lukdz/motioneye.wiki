@@ -127,3 +127,7 @@ Sets the full path to an external program to be executed whenever a password cha
 ##### `http_basic_auth`
 
 Enables HTTP basic authentication scheme (in addition to, not instead of the signature mechanism). Defaults to `false`.
+
+##### `server_name`
+
+Overrides the server hostname.
