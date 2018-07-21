@@ -21,6 +21,7 @@ Use the following command to start motionEye inside a Docker container. You don'
         -v /etc/motioneye:/etc/motioneye \
         -v /var/lib/motioneye:/var/lib/motioneye \
         --restart="always" \
+        --detach \
         ccrisan/motioneye:master-amd64
 
 Add additional port mappings with the `-p` parameter if you want to use the streaming feature of motion. Change the two bind paths `/etc/motioneye` and `/var/lib/motioneye` according to your needs. The first contains the configuration files for motionEye and the second will be used as file storage for still images and movies. The bound file `/etc/localtime` is necessary for a proper timezone configuration inside the container using the timezone of the host.
