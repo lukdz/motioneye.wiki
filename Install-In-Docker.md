@@ -5,12 +5,12 @@ The `Dockerfile` for the automatically built image and a sample `docker-compose.
 If you like to contribute or testing `motioneye` project, you can use the docker container.
 
 ### Image from Docker Hub
-The automatically built images are available on Docker Hub https://hub.docker.com/r/ccrisan/motioneye/. The actual usable tags are `dev-amd64` and `dev-armhf`. All other tags are from temporary feature branches and should not be used. Tags for stable releases of motionEye currently do not exist. They will be available with the next release.
+The automatically built images are available on Docker Hub https://hub.docker.com/r/ccrisan/motioneye/. The actual usable tags are `master-amd64` and `master-armhf`. All other tags are from temporary feature branches and should not be used. Tags for stable releases of motionEye currently do not exist. They will be available with the next release.
 
-Download the image with one of the following commands according to your underlying architecture. The image tagged with `dev-amd64` is built for x86 architecture using the current development branch of motionEye. The image tagged with `dev-armhf` is built for Raspberry Pi architecture.
+Download the image with one of the following commands according to your underlying architecture. The image tagged with `master-amd64` is built for x86 architecture using the current development branch of motionEye. The image tagged with `master-armhf` is built for Raspberry Pi architecture.
 
-    docker pull ccrisan/motioneye:dev-amd64
-    docker pull ccrisan/motioneye:dev-armhf
+    docker pull ccrisan/motioneye:master-amd64
+    docker pull ccrisan/motioneye:master-armhf
 
 Use the following command to start motionEye inside a Docker container. You don't need to download the images first. If you just fire the start command, the images are downloaded automatically, if they do not exist locally.
 
@@ -21,7 +21,7 @@ Use the following command to start motionEye inside a Docker container. You don'
         -v /etc/motioneye:/etc/motioneye \
         -v /var/lib/motioneye:/var/lib/motioneye \
         --restart="always" \
-        ccrisan/motioneye:dev-amd64
+        ccrisan/motioneye:master-amd64
 
 Add additional port mappings with the `-p` parameter if you want to use the streaming feature of motion. Change the two bind paths `/etc/motioneye` and `/var/lib/motioneye` according to your needs. The first contains the configuration files for motionEye and the second will be used as file storage for still images and movies. The bound file `/etc/localtime` is necessary for a proper timezone configuration inside the container using the timezone of the host.
 
@@ -42,14 +42,14 @@ Second option to get the motionEye Docker image is to built it on your own. The 
         cd motioneye
             
         # If you would like build docker image from official project
-        docker build --build-arg VCS_REF=$(git rev-parse HEAD) --build-arg BUILD_DATE=$(date +"%Y-%m-%dT%H:%M:%SZ") -t ccrisan/motioneye:dev-amd64 -f extra/Dockerfile .
+        docker build --build-arg VCS_REF=$(git rev-parse HEAD) --build-arg BUILD_DATE=$(date +"%Y-%m-%dT%H:%M:%SZ") -t ccrisan/motioneye:master-amd64 -f extra/Dockerfile .
 
 If you want to build the image for Raspberry Pi use the following commands:
 
         cd motioneye
         # Run this command only if you want to build the image for Raspberry Pi on a x86 architecture.
         docker run --rm --privileged multiarch/qemu-user-static:register --reset
-        docker build --build-arg VCS_REF=$(git rev-parse HEAD) --build-arg BUILD_DATE=$(date +"%Y-%m-%dT%H:%M:%SZ") -t ccrisan/motioneye:dev-armhf -f extra/Dockerfile.armv7-armhf .
+        docker build --build-arg VCS_REF=$(git rev-parse HEAD) --build-arg BUILD_DATE=$(date +"%Y-%m-%dT%H:%M:%SZ") -t ccrisan/motioneye:master-armhf -f extra/Dockerfile.armv7-armhf .
 
 The additional command for building the image on x86 architectures is necessary to register a qemu emulation for the Raspberry Pi platform in your kernel. Do not use the command if your building host is already running on Raspberry Pi. Architecture emulation in software is very slow!
 
