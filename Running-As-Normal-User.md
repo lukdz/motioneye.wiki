@@ -43,6 +43,8 @@ Edit the systemd unit file `/etc/systemd/system/motioneye.service` by adding a `
     User=youruser
     ...
 
+**note:** the actual path of the `meyectl` executable may be `/usr/local/bin/meyectl` on some systems.
+
 Don't forget to reload the units and restart the service in order for the changes to take effect:
 
     systemctl daemon-reload
