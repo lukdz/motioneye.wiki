@@ -23,6 +23,8 @@
 
         pip install motioneye
 
+    **note:** If `pillow` installation fails, you can try installing it from official repos using `apt-get install python-pillow`.
+
 5. Prepare the configuration directory:
 
         mkdir -p /etc/motioneye
