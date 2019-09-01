@@ -6,7 +6,7 @@
 
 ### Instructions
 
-1. Install `ffmpeg` and other deps:
+1. Install `ffmpeg` and other `motion` dependencies:
 
         apt-get install ffmpeg libmariadb3 libpq5 libmicrohttpd12
 
